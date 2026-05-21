@@ -104,7 +104,7 @@ stages:
   aggregate:
     cmd: "docker compose run --rm hydrofabric ./bash/run-aggregate.sh /ngen-workflow/output/demo/devcon/refactored_reference_hydrofabric.gpkg
       /ngen-workflow/output/demo/devcon/aggregate_outlets.gpkg /ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
-      5 0.5 1\n"
+      5 0.5 0.5\n"
     deps:
     - path: ../../../ngen-workflow/R/aggregate.Rmd
       hash: md5
@@ -118,17 +118,17 @@ stages:
     params:
       params.yaml:
         aggregate.ideal_size_sqkm: 5
-        aggregate.min_area_sqkm: 1
+        aggregate.min_area_sqkm: 0.5
         aggregate.min_length_km: 0.5
     outs:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
       hash: md5
-      md5: 62e179eddf1bf8a761e895bf59810c11
-      size: 9687040
+      md5: 68b4bfef65a8056272903b6faf9ff215
+      size: 9789440
     - path: ../../../ngen-workflow/output/demo/devcon/aggregate_outlets.gpkg
       hash: md5
-      md5: 80fdd762d3b8d5441cb484be0767b738
+      md5: 3423c4d4ac6d51f72886f6b914585668
       size: 3039232
   hfngen:
     cmd: "docker compose run --rm hydrofabric ./bash/run-hfngen.sh /ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
@@ -141,8 +141,8 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
       hash: md5
-      md5: 62e179eddf1bf8a761e895bf59810c11
-      size: 9687040
+      md5: 68b4bfef65a8056272903b6faf9ff215
+      size: 9789440
     - path: 
         ../../../ngen-workflow/output/demo/devcon/refactored_reference_hydrofabric.gpkg
       hash: md5
@@ -151,7 +151,7 @@ stages:
     outs:
     - path: ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric.gpkg
       hash: md5
-      md5: 2970f7dac10e1d8d69b705f669d0641a
+      md5: 2a602c6de842a51058b2fdfd24a7bcdf
       size: 20770816
   minimal_attributes:
     cmd: "docker compose run --rm hydrofabric ./bash/run-minimal-attributes.sh /ngen-workflow/output/demo/devcon/ngen_hydrofabric.gpkg
@@ -187,14 +187,14 @@ stages:
       size: 188372842
     - path: ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric.gpkg
       hash: md5
-      md5: 2970f7dac10e1d8d69b705f669d0641a
+      md5: 2a602c6de842a51058b2fdfd24a7bcdf
       size: 20770816
     outs:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       hash: md5
-      md5: 519e72aec7277cf2f02f5ede277ffeec
-      size: 21377024
+      md5: 7afbdf2121f457b2693d91119c1e07aa
+      size: 21385216
   vaa:
     cmd: "docker compose run --rm hydrofabric ./bash/run-vaa.sh /ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       /ngen-workflow/data/superconus/gridded/soil/  /ngen-workflow/data/superconus/tabular/nwm_gw_basins.parquet
@@ -230,13 +230,13 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       hash: md5
-      md5: 519e72aec7277cf2f02f5ede277ffeec
-      size: 21377024
+      md5: 7afbdf2121f457b2693d91119c1e07aa
+      size: 21385216
     outs:
     - path: ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_vaa.gpkg
       hash: md5
-      md5: 25e29aeef2af73f7471c6f8934dd7fb1
-      size: 22208512
+      md5: 8c454fec70fe2239554965e99a0b4148
+      size: 22249472
   reconcile:
     cmd: "docker compose run --rm hydrofabric ./bash/run-reconcile.sh /ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       16 /ngen-workflow/output/demo/devcon/ngen_hydrofabric_reconciled.gpkg\n"
@@ -248,11 +248,11 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       hash: md5
-      md5: 519e72aec7277cf2f02f5ede277ffeec
-      size: 21377024
+      md5: 7afbdf2121f457b2693d91119c1e07aa
+      size: 21385216
     outs:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_reconciled.gpkg
       hash: md5
-      md5: 366e4de8c800d74193b7d7c64af2ca03
-      size: 21458944
+      md5: c21916ace1dc9b3c10913a3826b0ed81
+      size: 21454848
