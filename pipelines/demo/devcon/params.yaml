@@ -9,5 +9,5 @@ refactor:
 aggregate:
   ideal_size_sqkm: 5
   min_length_km: .5
-  min_area_sqkm: 1
+  min_area_sqkm: .5
 

@@ -8,3 +8,4 @@ outs:
 - md5: f0bacafceb96981568749448613cf983
   hash: md5
   path: smcmax_soil_layers_stag=1.tif
+  size: 2547819

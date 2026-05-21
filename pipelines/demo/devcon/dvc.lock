@@ -25,7 +25,7 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/corrections/reference_hydrofabric_fixed.gpkg
       hash: md5
-      md5: e46a432d726cab29250df6b7c0945115
+      md5: a82a8cad387f94069da3cd8c08845561
       size: 12476416
   build_fac_vrt:
     cmd: "docker compose run --rm hydrofabric -lc \"mkdir -p /ngen-workflow/output/demo/devcon/NHDSnapshot/FAC_vrt
@@ -87,7 +87,7 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/corrections/reference_hydrofabric_fixed.gpkg
       hash: md5
-      md5: e46a432d726cab29250df6b7c0945115
+      md5: a82a8cad387f94069da3cd8c08845561
       size: 12476416
     params:
       params.yaml:
@@ -99,12 +99,12 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/refactored_reference_hydrofabric.gpkg
       hash: md5
-      md5: 4d9fc9287440291f8433dae3d34547c8
+      md5: 825a0254f38ace4ee8fcfbac54f4b9ec
       size: 10547200
   aggregate:
     cmd: "docker compose run --rm hydrofabric ./bash/run-aggregate.sh /ngen-workflow/output/demo/devcon/refactored_reference_hydrofabric.gpkg
       /ngen-workflow/output/demo/devcon/aggregate_outlets.gpkg /ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
-      5 0.5 1\n"
+      5 0.5 0.5\n"
     deps:
     - path: ../../../ngen-workflow/R/aggregate.Rmd
       hash: md5
@@ -113,22 +113,22 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/refactored_reference_hydrofabric.gpkg
       hash: md5
-      md5: 4d9fc9287440291f8433dae3d34547c8
+      md5: 825a0254f38ace4ee8fcfbac54f4b9ec
       size: 10547200
     params:
       params.yaml:
         aggregate.ideal_size_sqkm: 5
-        aggregate.min_area_sqkm: 1
+        aggregate.min_area_sqkm: 0.5
         aggregate.min_length_km: 0.5
     outs:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
       hash: md5
-      md5: 44e14c237efae361080a6ab3834abdce
-      size: 9687040
+      md5: 68b4bfef65a8056272903b6faf9ff215
+      size: 9789440
     - path: ../../../ngen-workflow/output/demo/devcon/aggregate_outlets.gpkg
       hash: md5
-      md5: a9d83c6af3c647afdff40e18a557eef0
+      md5: 3423c4d4ac6d51f72886f6b914585668
       size: 3039232
   hfngen:
     cmd: "docker compose run --rm hydrofabric ./bash/run-hfngen.sh /ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
@@ -141,17 +141,17 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/aggregate_distribution.gpkg
       hash: md5
-      md5: 44e14c237efae361080a6ab3834abdce
-      size: 9687040
+      md5: 68b4bfef65a8056272903b6faf9ff215
+      size: 9789440
     - path: 
         ../../../ngen-workflow/output/demo/devcon/refactored_reference_hydrofabric.gpkg
       hash: md5
-      md5: 4d9fc9287440291f8433dae3d34547c8
+      md5: 825a0254f38ace4ee8fcfbac54f4b9ec
       size: 10547200
     outs:
     - path: ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric.gpkg
       hash: md5
-      md5: 8c5ea41c3c90dec167c8f795be39b070
+      md5: 2a602c6de842a51058b2fdfd24a7bcdf
       size: 20770816
   minimal_attributes:
     cmd: "docker compose run --rm hydrofabric ./bash/run-minimal-attributes.sh /ngen-workflow/output/demo/devcon/ngen_hydrofabric.gpkg
@@ -187,14 +187,14 @@ stages:
       size: 188372842
     - path: ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric.gpkg
       hash: md5
-      md5: 8c5ea41c3c90dec167c8f795be39b070
+      md5: 2a602c6de842a51058b2fdfd24a7bcdf
       size: 20770816
     outs:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       hash: md5
-      md5: f9af1edaeb21b6a20a4038b409e0b072
-      size: 21377024
+      md5: 7afbdf2121f457b2693d91119c1e07aa
+      size: 21385216
   vaa:
     cmd: "docker compose run --rm hydrofabric ./bash/run-vaa.sh /ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       /ngen-workflow/data/superconus/gridded/soil/  /ngen-workflow/data/superconus/tabular/nwm_gw_basins.parquet
@@ -220,8 +220,8 @@ stages:
       size: 1887
     - path: ../../../ngen-workflow/data/superconus/gridded/soil/
       hash: md5
-      md5: 8c0a5de2860c1ffe8ce14b0de9829945.dir
-      size: 43821740
+      md5: 6319b3f851b02730d1ab6e5b631d23c0.dir
+      size: 43821836
       nfiles: 41
     - path: ../../../ngen-workflow/data/superconus/tabular/nwm_gw_basins.parquet
       hash: md5
@@ -230,13 +230,13 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       hash: md5
-      md5: f9af1edaeb21b6a20a4038b409e0b072
-      size: 21377024
+      md5: 7afbdf2121f457b2693d91119c1e07aa
+      size: 21385216
     outs:
     - path: ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_vaa.gpkg
       hash: md5
-      md5: ad0b022115a01dc177da04f08d7af737
-      size: 22208512
+      md5: 8c454fec70fe2239554965e99a0b4148
+      size: 22249472
   reconcile:
     cmd: "docker compose run --rm hydrofabric ./bash/run-reconcile.sh /ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       16 /ngen-workflow/output/demo/devcon/ngen_hydrofabric_reconciled.gpkg\n"
@@ -248,11 +248,11 @@ stages:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_with_atts.gpkg
       hash: md5
-      md5: f9af1edaeb21b6a20a4038b409e0b072
-      size: 21377024
+      md5: 7afbdf2121f457b2693d91119c1e07aa
+      size: 21385216
     outs:
     - path: 
         ../../../ngen-workflow/output/demo/devcon/ngen_hydrofabric_reconciled.gpkg
       hash: md5
-      md5: 56950a6d34b338377fe687b060274b2d
-      size: 21458944
+      md5: c21916ace1dc9b3c10913a3826b0ed81
+      size: 21454848

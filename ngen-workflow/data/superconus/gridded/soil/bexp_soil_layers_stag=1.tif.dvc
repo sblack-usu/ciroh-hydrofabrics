@@ -8,3 +8,4 @@ outs:
 - md5: 10f44212f30ace288b64498916314480
   hash: md5
   path: bexp_soil_layers_stag=1.tif
+  size: 2576608
